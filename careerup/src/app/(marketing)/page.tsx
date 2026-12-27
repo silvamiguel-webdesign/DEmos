@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Alert, Badge, List } from "@/components/ui/display";
 import { features } from "@/config/env";
 import { PLANS } from "@/config/plans";
+import { CATEGORIES } from "@/modules/resources/schema";
 import { ROADMAP } from "@/config/roadmap";
 
 const BENEFITS = [
@@ -105,7 +106,13 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         </div>
       </Section>
 
-      <Section id="beneficios" tone="surface" title="Menos tempo a formatar, mais tempo a preparar">
+      <Section tone="surface" title="Cartas, emails e guias prontos a adaptar" intro="Preenches os espaços com os teus dados e copias o texto final. Alguns recursos são gratuitos; a biblioteca completa faz parte do Premium.">
+        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {Object.values(CATEGORIES).map((c) => <div key={c.name}><dt className="text-lg font-bold text-navy">{c.name}</dt><dd className="mt-1.5 text-muted">{c.description}</dd></div>)}
+        </dl>
+      </Section>
+
+      <Section id="beneficios" title="Menos tempo a formatar, mais tempo a preparar">
         <dl className="grid gap-x-16 gap-y-10 md:grid-cols-2">
           {BENEFITS.map(([t, d]) => <div key={t} className="border-t-2 border-navy pt-5"><dt className="text-xl font-bold text-navy">{t}</dt><dd className="mt-2 text-muted">{d}</dd></div>)}
         </dl>
@@ -118,7 +125,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         </div>
       </Section>
 
-      <Section id="planos" title="Começa sem pagar. Muda de plano quando precisares." intro="Pagamento mensal, sem período mínimo.">
+      <Section id="planos" tone="surface" title="Começa sem pagar. Muda de plano quando precisares." intro="Pagamento mensal, sem período mínimo.">
         <PlanCards
           action={(plan) =>
             plan === "free" ? (
@@ -132,7 +139,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
         />
       </Section>
 
-      <Section id="perguntas" tone="surface" title="Perguntas frequentes">
+      <Section id="perguntas" title="Perguntas frequentes">
         <div className="max-w-3xl divide-y divide-line border-y border-line">
           {FAQ.map(([q, a]) => (
             <details key={q} className="group">

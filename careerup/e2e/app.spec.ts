@@ -154,3 +154,50 @@ test("nova palavra-passe: a ligação só funciona uma vez e termina as sessões
   await other.getByRole("button", { name: "Entrar" }).click();
   await expect(other).toHaveURL(/painel/);
 });
+
+test("recursos: preencher um modelo e respeitar o plano", async ({ page }) => {
+  const email = await register(page);
+  await page.goto("/recursos");
+  await page.getByRole("link", { name: /Email gratuito/ }).click();
+  await page.getByLabel("Nome do contacto").fill("Rita");
+  await expect(page.getByTestId("modelo")).toHaveText("Bom dia, Rita. Obrigado, [o teu nome].");
+  await expect(page.getByText("Falta 1 espaço por preencher.")).toBeVisible();
+  await page.goto("/recursos/pago");
+  await expect(page.getByText("Este recurso faz parte do Premium")).toBeVisible();
+  expect(await page.content()).not.toContain("Segredo do guia");
+  await pool.query("update users set granted_plan = 'premium', granted_until = now() + interval '1 day' where email = $1", [email]);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Segredo do guia" })).toBeVisible();
+});
+
+test("administração cria, publica, edita e elimina um recurso", async ({ page }) => {
+  const email = await register(page);
+  expect((await page.goto("/admin/recursos"))?.status()).toBe(404);
+  await pool.query("update users set role = 'admin' where email = $1", [email]);
+  await page.goto("/admin/recursos/novo");
+  await page.getByLabel("Título").fill("Guia de Négociação");
+  await page.getByLabel("Quem pode ler").selectOption("free");
+  await page.getByLabel("Resumo").fill("Um resumo de teste.");
+  await page.getByRole("button", { name: "Criar rascunho" }).click();
+  await expect(page.getByText("O conteúdo é demasiado curto.")).toBeVisible();
+  await expect(page.getByLabel("Quem pode ler")).toHaveValue("free");
+  await page.getByLabel("Conteúdo").fill("## Primeiro passo\n\nTexto do guia. <script>window.mau = 1</script>");
+  await page.getByRole("button", { name: "Criar rascunho" }).click();
+  await expect(page.getByRole("button", { name: "Publicar" })).toBeVisible();
+  const url = page.url();
+  expect((await page.goto("/recursos/guia-de-negociacao"))?.status()).toBe(404);
+  await page.goto(url);
+  await page.getByRole("button", { name: "Publicar" }).click();
+  await expect(page.getByRole("button", { name: "Retirar da biblioteca" })).toBeVisible();
+  await page.getByLabel("Título").fill("Guia de negociação");
+  await page.getByRole("button", { name: "Guardar alterações" }).click();
+  await expect(page.getByText("Recurso guardado.")).toBeVisible();
+  await page.goto("/recursos/guia-de-negociacao");
+  await expect(page.getByRole("heading", { name: "Primeiro passo" })).toBeVisible();
+  expect(await page.evaluate(() => "mau" in window)).toBe(false);
+  await page.goto(url);
+  await page.getByRole("button", { name: "Eliminar" }).click();
+  await page.getByRole("button", { name: "Eliminar recurso" }).click();
+  await expect(page).toHaveURL(/\/admin\/recursos$/);
+  await expect(page.getByText("Guia de negociação")).toHaveCount(0);
+});

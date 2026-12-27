@@ -12,7 +12,7 @@ const ACCOUNT: NavItem[] = [
 
 export function NavLinks({ admin, layout }: { admin: boolean; layout: "side" | "bottom" }) {
   const path = usePathname();
-  const items = [...APP_NAV, ...ACCOUNT, ...(admin && layout === "side" ? [{ href: "/admin", label: "Administração", icon: ShieldCheck }] : [])];
+  const items = [...APP_NAV, ...(layout === "side" ? ACCOUNT : ACCOUNT.slice(1)), ...(admin && layout === "side" ? [{ href: "/admin", label: "Administração", icon: ShieldCheck }] : [])];
   return (
     <ul className={layout === "side" ? "space-y-1" : "grid grid-cols-5"}>
       {items.map(({ href, label, icon: Icon }) => {

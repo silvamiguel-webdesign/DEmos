@@ -11,6 +11,7 @@ Precisas de Node.js 20.9 ou superior e PostgreSQL 16.
 npm install
 cp .env.example .env        # confirma DATABASE_URL
 npm run db:migrate
+npm run content:seed        # biblioteca de recursos inicial
 npm run dev                 # http://localhost:3000
 ```
 
@@ -22,7 +23,7 @@ Para teres acesso à administração, regista-te na plataforma e corre:
 npm run admin:promote -- o-teu-email@exemplo.pt
 ```
 
-Em **Administração → Resumo** vês o que falta configurar. Em **Utilizadores** podes oferecer acesso Premium ou Pro para testar sem pagar.
+Em **Administração → Resumo** vês o que falta configurar. Em **Recursos** crias, editas e publicas conteúdos. Em **Utilizadores** podes oferecer acesso Premium ou Pro para testar sem pagar.
 
 ## Ativar as integrações
 
@@ -52,7 +53,7 @@ Para mudar um preço, altera `src/config/plans.ts` e corre outra vez o `stripe:s
 
 ## Publicar
 
-É uma aplicação Next.js com servidor: precisa de alojamento Node.js e PostgreSQL, e não funciona no GitHub Pages. Em cada versão: `npm ci`, `npm run db:migrate`, `npm run build`, `npm run start`. As páginas com IA podem demorar mais de um minuto, por isso confirma o tempo máximo por pedido do alojamento.
+É uma aplicação Next.js com servidor: precisa de alojamento Node.js e PostgreSQL, e não funciona no GitHub Pages. Na primeira instalação corre também `npm run content:seed`. Não o repitas em cada versão, porque voltaria a criar recursos que tenhas eliminado. Em cada versão: `npm ci`, `npm run db:migrate`, `npm run build`, `npm run start`. As páginas com IA podem demorar mais de um minuto, por isso confirma o tempo máximo por pedido do alojamento.
 
 ## Verificações
 

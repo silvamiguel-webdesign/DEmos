@@ -1,6 +1,7 @@
-import { ButtonAnchor } from "@/components/ui/button";
+import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { PageHeader, Panel } from "@/components/ui/display";
 import { ActionForm, Field } from "@/components/ui/form";
+import { PLANS } from "@/config/plans";
 import { changePassword, deleteAccount, updateProfile } from "@/modules/account/actions";
 import { requireUser } from "@/modules/auth/session";
 
@@ -17,6 +18,9 @@ export default async function SettingsPage() {
             <Field name="name" label="Nome" defaultValue={user.name} autoComplete="name" />
             <Field name="targetRole" label="Profissão que procuras" defaultValue={user.targetRole ?? ""} hint="Usada para preencher novos CVs e simulações." />
           </ActionForm>
+        </Panel>
+        <Panel title="Subscrição" action={<ButtonLink href="/subscricao" variant="outline" size="sm">Gerir</ButtonLink>}>
+          <p className="text-muted">Tens o plano {PLANS[user.plan].name}.</p>
         </Panel>
         <Panel title="Palavra-passe">
           <ActionForm action={changePassword} submit="Alterar palavra-passe">

@@ -26,7 +26,7 @@ export const PLANS: Record<PlanId, Plan> = {
     summary: "Para criar o primeiro CV e conhecer a plataforma.",
     limits: { cvs: 1, monthly: { interview: 0, cv_analysis: 0 } },
     templates: ["essencial"],
-    features: ["1 CV guardado", "Modelo Essencial", "Exportação em PDF sem marca de água"],
+    features: ["1 CV guardado", "Modelo Essencial", "Exportação em PDF sem marca de água", "Recursos básicos"],
   },
   premium: {
     id: "premium",
@@ -40,6 +40,7 @@ export const PLANS: Record<PlanId, Plan> = {
       "Até 50 CVs, para adaptar a cada vaga",
       "10 simulações de entrevista por mês",
       "Avaliação de cada resposta",
+      "Biblioteca de recursos completa",
     ],
   },
   pro: {
@@ -62,6 +63,8 @@ export function planRank(id: PlanId) {
 export function formatPrice(cents: number) {
   return cents === 0 ? "0 €" : `${(cents / 100).toFixed(2).replace(".", ",")} €`;
 }
+
+export const includesPlan = (plan: PlanId, required: PlanId) => planRank(plan) >= planRank(required);
 
 /** Um CV num modelo que o plano já não inclui é apresentado no modelo Essencial. */
 export function allowedTemplate(plan: PlanId, template: CvTemplateId): CvTemplateId {

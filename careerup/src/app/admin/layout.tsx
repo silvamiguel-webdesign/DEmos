@@ -5,7 +5,7 @@ import { requireAdmin } from "@/modules/auth/session";
 
 export const metadata = { title: "Administração", robots: { index: false } };
 
-const NAV = [["/admin", "Resumo"], ["/admin/utilizadores", "Utilizadores"], ["/admin/subscricoes", "Subscrições"], ["/painel", "Voltar à aplicação"]] as const;
+const NAV = [["/admin", "Resumo"], ["/admin/utilizadores", "Utilizadores"], ["/admin/subscricoes", "Subscrições"], ["/admin/recursos", "Recursos"], ["/painel", "Voltar à aplicação"]] as const;
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   await requireAdmin();

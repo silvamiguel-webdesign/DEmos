@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { boolean, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 import type { CvData } from "@/modules/cv/schema";
 import type { CvAnalysis } from "@/modules/cv/analysis-schema";
 import type { AnswerEvaluation, InterviewReport } from "@/modules/interviews/schema";
@@ -15,6 +15,8 @@ export const cvTemplate = pgEnum("cv_template", ["essencial", "executivo", "late
 export const aiFeature = pgEnum("ai_feature", ["interview", "cv_analysis"]);
 export const usageStatus = pgEnum("usage_status", ["reserved", "succeeded", "failed"]);
 export const interviewStatus = pgEnum("interview_status", ["in_progress", "evaluating", "completed"]);
+
+export const resourceCategory = pgEnum("resource_category", ["carta", "email", "guia", "portefolio"]);
 
 export const users = pgTable(
   "users",
@@ -161,6 +163,25 @@ export const adminActions = pgTable(
   (t) => [index("admin_actions_target_idx").on(t.targetUserId, t.createdAt)],
 );
 
+export const resources = pgTable(
+  "resources",
+  {
+    id: id(),
+    slug: text("slug").notNull().unique(),
+    title: text("title").notNull(),
+    category: resourceCategory("category").notNull(),
+    summary: text("summary").notNull(),
+    body: text("body").notNull(),
+    /** Plano mínimo para ler o conteúdo. */
+    access: planEnum("access").notNull().default("premium"),
+    published: boolean("published").notNull().default(false),
+    createdAt: createdAt(),
+    updatedAt: at("updated_at").notNull().defaultNow(),
+  },
+  (t) => [index("resources_list_idx").on(t.published, t.category)],
+);
+
+export type Resource = typeof resources.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type Cv = typeof cvs.$inferSelect;
 export type Interview = typeof interviews.$inferSelect;

@@ -37,6 +37,7 @@ src/
     ai/              cliente de IA (única fronteira com o fornecedor)
     cv/              esquema, modelos PDF, análise avançada
     interviews/      geração de perguntas e avaliação
+    resources/       biblioteca de cartas, emails e guias
     dashboard/       resumo de atividade e progresso
     admin/           estatísticas, gestão de utilizadores, registo de ações
     email/           envio e textos
@@ -58,6 +59,7 @@ users ──┬── sessions
         ├── ai_usage             quotas e consumo de tokens
         └── admin_actions        registo do que a administração altera
 
+resources       conteúdos da biblioteca, editados na administração
 stripe_events   evita processar duas vezes o mesmo webhook
 rate_limits     contadores de tentativas
 ```
@@ -75,6 +77,7 @@ Definidos num único ficheiro, `src/config/plans.ts`. O plano efetivo de um util
 | Modelos de CV | Essencial | Todos | Todos |
 | Simulações por mês | 0 | 10 | 30 |
 | Análises avançadas de CV por mês | 0 | 0 | 10 |
+| Recursos | Básicos | Todos | Todos |
 
 As quotas contam por mês civil (hora de Lisboa). Cada utilização é reservada numa transação com o utilizador bloqueado, para que dois pedidos simultâneos não ultrapassem o limite. Se a IA falhar, a utilização não é cobrada.
 
@@ -103,11 +106,11 @@ Quem desce de plano não perde nada: os CVs continuam editáveis e exportáveis,
 | Etapa | Conteúdo | Estado |
 |---|---|---|
 | 1 | Base, design, página inicial, contas, painel, CV + PDF, planos e Stripe, simulador de entrevistas, análise de CV, administração de utilizadores e subscrições | Feito |
-| 2 | Biblioteca de recursos (cartas, emails, guias, portefólio) e gestão de conteúdos na administração | A seguir |
-| 3 | Cursos curtos: lições, exercícios, progresso, vídeos | |
+| 2 | Biblioteca de recursos (cartas, emails, guias, portefólio) e gestão de conteúdos na administração | Feito |
+| 3 | Cursos curtos: lições, exercícios, progresso, vídeos | A seguir |
 | 4 | Percursos por profissão e percursos personalizados (Pro) | |
 
-A gestão de conteúdos vem na etapa 2 porque os cursos e os percursos dependem dela.
+Os recursos iniciais estão em `content/recursos`. O comando `npm run content:seed` só acrescenta os que faltam: nunca altera o que foi editado na administração. Usa-se só na primeira instalação, porque volta a criar os que tiverem sido eliminados.
 
 ### Como acrescentar um módulo
 

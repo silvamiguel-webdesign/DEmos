@@ -1,4 +1,4 @@
-import { Circle, CircleCheck, FileText, MessagesSquare, ScanSearch } from "lucide-react";
+import { Circle, CircleCheck, FileText, FolderOpen, MessagesSquare, ScanSearch } from "lucide-react";
 import Link from "next/link";
 import { BarChart } from "@/components/ui/bar-chart";
 import { ButtonLink } from "@/components/ui/button";
@@ -21,6 +21,7 @@ export default async function DashboardPage() {
     { href: "/cv", icon: FileText, name: "Currículos", text: data.cvs.length ? "Editar e exportar em PDF" : "Criar o primeiro CV" },
     { href: "/entrevistas", icon: MessagesSquare, name: "Entrevistas", text: user.plan === "free" ? "Incluído no Premium" : "Treinar com perguntas para a tua profissão" },
     { href: "/cv", icon: ScanSearch, name: "Análise de CV", text: user.plan === "pro" ? "Abre um CV para o analisar" : "Incluído no Pro" },
+    { href: "/recursos", icon: FolderOpen, name: "Recursos", text: "Cartas, emails, guias e portefólio" },
   ];
   return (
     <>
@@ -66,7 +67,7 @@ export default async function DashboardPage() {
           </div>
         </Panel>
         <Panel title="Ferramentas" className="lg:col-span-3">
-          <ul className="grid gap-3 sm:grid-cols-3">
+          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {tools.map(({ href, icon: Icon, name, text }) => (
               <li key={name}>
                 <Link href={href} className="flex h-full items-start gap-3 rounded-control border border-line p-4 transition-colors hover:border-electric">
